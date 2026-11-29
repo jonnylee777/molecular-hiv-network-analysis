@@ -219,3 +219,6 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 /data/
+/.virtual_documents/
+/anaconda_projects/
+.ipynb_checkpoints/
