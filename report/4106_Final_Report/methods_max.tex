@@ -1,0 +1,14 @@
+\subsection{Basic Network Feature Extraction}
+
+We loaded the molecular graphs using PyTorch Geometric and converted them into undirected, unweighted graphs using NetworkX. Because each chemical bond is stored in both directions in the original dataset, this conversion prevents double counting of edges. Atomic and bond attributes were used for visualization, and basic network features were calculated using only the graph topology.
+
+For each graph, we extracted 14 network features, including
+node and edge counts, degree statistics, density, clustering
+coefficient, and connected component count. The number of
+independent cycles was calculated as $c=m-n+k$, where $m$
+is the edge count, $n$ is the node count, and $k$ is the
+number of connected components. We also computed cycles per
+node ($c/n$). Average shortest-path length and diameter were
+calculated on the largest connected component.
+
+Exploratory comparisons between active and inactive molecules were restricted to the training set. For each feature, we calculated the difference between the two class means and divided it by the training-set standard deviation. To account for molecular size, we compared cycle counts and average shortest-path lengths among molecules with identical node counts, including only sizes with at least 10 molecules from each class. Pearson correlations were calculated between features to assess redundancy.
