@@ -1,0 +1,55 @@
+\subsection{Basic Network Analysis}
+As shown in Table~\ref{tab:feature_comparison}, the largest standardized differences between active and inactive molecules were observed in average shortest-path length, diameter, node count, and edge count. Active molecules contained an average of 33.28 nodes compared to 24.94 for inactive molecules. Despite having more independent cycles, active molecules had similar cycle counts per node and average degrees, suggesting that molecular size may explain several of these differences.
+
+\begin{table}[!htbp]
+    \centering
+    \begin{tabular}{lrrr}
+        \hline
+        Network Measure & Inactive Mean & Active Mean & Std. Diff. \\
+        \hline
+        Average shortest-path length & 4.962 & 6.302 & 0.744 \\
+        Diameter & 11.871 & 15.556 & 0.725 \\
+        Node count & 24.943 & 33.282 & 0.698 \\
+        Edge count & 26.711 & 35.617 & 0.683 \\
+        Density & 0.104 & 0.086 & -0.442 \\
+        Independent cycles & 2.843 & 3.522 & 0.404 \\
+        Cycles per node & 0.115 & 0.112 & -0.070 \\
+        Average degree & 2.131 & 2.137 & 0.054 \\
+        \hline
+    \end{tabular}
+    \caption{Comparison of selected network measures between
+    active and inactive molecules in the training set.
+    positive values of Std. Diff. indicate higher means among active molecules.}
+    \label{tab:feature_comparison}
+\end{table}
+
+To account for molecular size, we compared molecules with identical node counts (Figure~\ref{fig:size_comparison}). Independent cycle counts were generally similar between activity groups at equivalent node counts. However, larger active molecules often exhibited longer average shortest-path lengths, suggesting differences in network compactness beyond molecular size alone.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]
+        {figures/size_comparison.pdf}
+    \caption{Mean average shortest-path length (a) and
+    independent cycle count (b) by molecular node count
+    and HIV activity status in the training set. Only
+    node counts with at least 10 molecules from each
+    activity group were included.}
+    \label{fig:size_comparison}
+\end{figure}
+
+Figure~\ref{fig:molecular_comparison} illustrates this difference using two molecules with 40 nodes. The inactive molecule exhibits a more branched connectivity pattern, whereas the active molecule has a more elongated structure, with average shortest-path lengths of 7.19 and 8.12, respectively.
+
+\begin{figure}[!htbp]
+    \centering
+    \includegraphics[width=\linewidth]
+        {figures/molecular_comparison.pdf}
+    \caption{Kamada-Kawai visualizations of an inactive
+    (left) and active (right) molecule, each containing
+    40 nodes. Node colors and labels indicate atomic
+    elements, node sizes are proportional to degree,
+    and edge colors indicate chemical bond types.
+    Edge thickness is constant.}
+    \label{fig:molecular_comparison}
+\end{figure}
+
+Strong correlations between several features, particularly node and edge counts ($r=0.99$) and average shortest-path length and diameter ($r=0.98$), indicate redundancy among the extracted network features.

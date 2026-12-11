@@ -1,0 +1,28 @@
+
+
+\textbf{Max: Dataset Preparation and Basic Network Analysis}
+
+\begin{itemize}
+    \item Load and preprocess the dataset, converting molecular structures into NetworkX graphs.
+    \item Extract basic network properties, including node and edge counts, degree statistics, cycle counts, and shortest-path measures.
+    \item Examine and visualize structural differences between HIV-active and inactive molecules.
+\end{itemize}
+
+\textbf{Ben: Graphlet Analysis and Feature Extraction}
+
+\begin{itemize}
+    \item Identify and count selected 3-node and 4-node graphlets within each molecular graph.
+    \begin{itemize}
+        \item Use gSpan to identify larger recurring subgraphs.
+    \end{itemize}
+    \item Investigate differences in graphlet frequencies between HIV-active and inactive molecules.
+    \item Combine graphlet counts with the basic network properties to create feature sets for classification.
+\end{itemize}
+
+\textbf{Jon: Classification and Model Evaluation}
+
+\begin{itemize}
+    \item Implement simple classification models, such as logistic regression.
+    \item Train and evaluate models using different feature sets, comparing basic network properties with and without graphlet features.
+    \item Evaluate predictive performance using ROC-AUC and the dataset's predefined training, validation, and test splits.
+\end{itemize}

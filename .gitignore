@@ -222,3 +222,11 @@ __marimo__/
 /.virtual_documents/
 /anaconda_projects/
 .ipynb_checkpoints/
+molhiv_gspan_train.csv
+molhiv_gspan_train.csv
+
+*.csv
+.DS_Store
+*.data
+src/gspan_results.txt
+data/ogbg_molhiv/

@@ -1,0 +1,94 @@
+\documentclass[a4paper]{article}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{geometry}
+\usepackage{floatrow}
+\usepackage{layout}
+\usepackage{amssymb}
+\usepackage{multirow}
+\usepackage{caption}
+\geometry{margin=1in}
+\usepackage{authblk}
+\usepackage{indentfirst}
+\usepackage[hidelinks]{hyperref}
+\makeatletter
+\setlength{\@fptop}{0pt}
+\setlength{\@fpsep}{12pt}
+\setlength{\@fpbot}{0pt plus 1fil}
+\makeatother
+
+\providecommand{\keywords}[1]
+{
+  \small
+  \textbf{\\ \textit{Keywords:}} #1
+}
+
+\providecommand{\repo}[1]
+{
+  \small
+  \textbf{\\ \textit{GitHub Repo: }} #1
+}
+
+\begin{document}
+
+\title{\textbf{\huge{Predicting Molecular Bioactivity Using Network Structure and Graphlet Analysis}}}
+
+\author{\textbf\large{Max Watchmaker, Ben Broker, Jon Lee}}
+
+\affil{\textbf{Washington University in St. Louis, St. Louis, MO 63130}}
+
+\date{December 11, 2026}
+
+\date{\today}
+
+\maketitle
+
+\begin{abstract}
+\input{abstract}
+\end{abstract}
+
+\keywords{\textbf{graphlet}, \textbf{node degree}, \textbf{logistic regression}}
+
+\repo{\url{https://github.com/cse4106/final-project-fpmaxjonben.git}}
+
+\section*{Introduction}
+\input{introduction}
+
+\section{Data}
+\input{data}
+
+\section{Methods}
+\input{methods_max}
+\input{methods_ben}
+\input{methods_jon}
+
+\section{Results}
+\input{results_max}
+\input{results_ben}
+\input{results_jon}
+
+\section{Changes from Original Proposal}
+\input{changes}
+
+\section{Discussion and Conclusion}
+\input{discussion}
+
+\section{Statement of Contributions \& Work Division}
+\input{contributions}
+
+\section*{References}
+\input{references}
+
+
+
+
+
+
+
+
+
+
+
+
+
+\end{document}
