@@ -230,3 +230,9 @@ molhiv_gspan_train.csv
 *.data
 src/gspan_results.txt
 data/ogbg_molhiv/
+
+/final-project-fpmaxjonben/
+/data/
+/src/molhiv_gspan.csv
+/src/molhiv_gs.data
+/src/gspan_results.txt
