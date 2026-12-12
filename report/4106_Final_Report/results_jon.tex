@@ -1,1 +1,73 @@
+
 \subsection{Classification Performance}
+\label{sec:jon-results}
+
+Hyperparameter tuning improved validation ROC-AUC across most feature representations, particularly for random forest. For example, the random forest using graphlet features improved from a validation ROC-AUC of 0.6201 to 0.7129. The random forest using all features achieved the highest validation ROC-AUC of 0.8066. However, substantial training-validation performance gaps remained for models incorporating gSpan, indicating that overfitting remained a challenge.
+
+\begin{table}[htbp]
+    \centering
+    \small
+    \begin{tabular}{lrrrrr}
+        \hline
+        & & \multicolumn{2}{c}{ROC-AUC} 
+          & \multicolumn{2}{c}{AP} \\
+        Feature Set & Features & LR & RF & LR & RF \\
+        \hline
+        Nodes only
+            & 1 & 0.7180 & 0.7243 & 0.1114 & 0.1247 \\
+        Nodes and edges
+            & 2 & 0.7175 & 0.7282 & 0.1123 & 0.1293 \\
+        Basic
+            & 14 & \textbf{0.7396} & 0.7213 & 0.1956 & 0.2067 \\
+        Graphlets
+            & 8 & 0.7267 & 0.7124 & 0.1385 & 0.1513 \\
+        gSpan
+            & 1584 & 0.7315 & 0.7302 & 0.1966 & 0.1515 \\
+        Basic + Graphlets
+            & 22 & 0.7312 & 0.7166 & 0.2080 & 0.2035 \\
+        All features
+            & 1606 & 0.7345 & \textbf{0.7675}
+            & \textbf{0.2636} & \textbf{0.3441} \\
+        \hline
+    \end{tabular}
+    \caption{Test performance of logistic regression (LR) and 
+    random forest (RF) across seven feature representations 
+    following hyperparameter tuning. Bold values indicate the 
+    highest performance in each metric--classifier column. 
+    The no-skill reference values for ROC-AUC and average 
+    precision are 0.5 and 0.0316, respectively.}
+    \label{tab:jon-performance}
+\end{table}
+
+\noindent\textbf{Predictive Value of Network Structure.}
+As shown in Table~\ref{tab:jon-performance}, node and edge counts alone achieved reasonably strong ROC-AUC scores, suggesting that molecular size is informative of HIV activity. However, incorporating the remaining basic network features increased average precision by 0.0833 for logistic regression (95\% CI: [0.0497, 0.1373]) and 0.0773 for random forest (95\% CI: [0.0232, 0.1349]). These results suggest that network structure provides predictive information beyond molecular size, particularly for identifying rare active molecules.
+
+\noindent\textbf{Comparison of Network Representations.}
+Graphlet features alone performed worse than basic network features for both classifiers. Furthermore, despite their substantially higher dimensionality and strong validation performance, gSpan features alone did not consistently outperform simpler feature representations on the test set.
+
+The strongest predictive performance was instead achieved by the random forest combining all three feature representations, obtaining a test ROC-AUC of 0.7675 and average precision of 0.3441. Adding gSpan to the combined basic and graphlet representation increased average precision by 0.1406 (95\% CI: [0.0648, 0.2005]), while adding basic and graphlet features to gSpan increased average precision by 0.1926 (95\% CI: [0.1363, 0.2456]). Although both comparisons also yielded improvements in ROC-AUC, their corresponding confidence intervals included zero. These findings suggest that global network properties, local graphlet patterns, and chemically labeled subgraphs contain complementary predictive information.
+
+\noindent\textbf{Linear versus Nonlinear Classification.}
+While logistic regression performed competitively across several lower-dimensional feature representations, random forest achieved the strongest performance when all features were combined. With the full feature representation, random forest improved average precision over logistic regression by 0.0805 (95\% CI: [0.0247, 0.1236]). This suggests that nonlinear relationships and interactions between different types of structural information may be useful for predicting HIV activity.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.73\linewidth]{jon_group_importance.png}
+    \caption{Grouped permutation importance for the full-feature 
+    classifiers. Bars represent the mean decrease in validation 
+    ROC-AUC after jointly permuting each feature group across 
+    molecules. Error bars represent one standard deviation over 
+    ten permutations. Both classifiers rely most heavily on 
+    gSpan features.}
+    \label{fig:jon-importance}
+\end{figure}
+
+\noindent\textbf{Feature Importance.}
+Within the combined basic and graphlet representation, individual permutation importance identified the four-node star and average shortest path as the most important predictors for logistic regression, while degree standard deviation and the fraction of degree-one nodes were most important for random forest. These features characterize molecular branching, degree heterogeneity, and connectivity.
+
+As shown in Figure~\ref{fig:jon-importance}, both full-feature classifiers relied most heavily on gSpan features. Permuting the gSpan feature group decreased validation ROC-AUC by 0.1011 for logistic regression and 0.1884 for random forest. This suggests that chemically labeled subgraphs capture useful information beyond basic network statistics and unlabeled graphlets.
+
+\noindent\textbf{Limitations.}
+The substantial class imbalance and relatively small number of active molecules introduce uncertainty into performance estimates. The bootstrap confidence intervals are conditional on the fitted models, do not account for dependencies among molecules sharing similar scaffolds, and are not adjusted for multiple comparisons. Furthermore, gSpan incorporates atom and bond information and considers larger subgraphs, meaning its predictive contribution cannot be attributed exclusively to network topology. Permutation importance should also be interpreted as a measure of model reliance rather than independent or causal feature importance.
+
+Overall, our findings highlight the value of representing molecular networks at multiple structural scales. Combining global network statistics, local graphlet patterns, and frequent chemically labeled subgraphs produced the strongest classifier in our experiments, with particularly substantial improvements in average precision.

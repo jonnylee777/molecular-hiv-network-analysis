@@ -1,1 +1,15 @@
+
 \subsection{Classification Models}
+\label{sec:jon-methods}
+
+We evaluated seven feature representations of each molecule: node count, node and edge counts, basic network features, graphlet features, gSpan features, basic features combined with graphlets, and all features combined. Aggregated orbit counts were converted into eight graphlet counts to eliminate mathematically redundant predictors. Of the 2,026 frequent subgraphs mined by gSpan across the entire dataset, we retained only those appearing in at least 1,000 training molecules, yielding 1,584 binary subgraph indicators. Assuming identical mining settings and exhaustive enumeration, this recovers the frequent subgraph set that would be obtained through training-only mining. The full feature representation contains 1,606 predictors.
+
+We merged the three feature datasets using their original molecule IDs and verified agreement between activity labels. Twelve inactive training molecules for which graphlet features were unavailable were excluded from all classification experiments. We preserved the original OGB scaffold split, resulting in 32,889 training, 4,113 validation, and 4,113 test molecules, containing 1,232, 81, and 130 active molecules, respectively.
+
+For each feature representation, we trained logistic regression (LR) and random forest (RF) classifiers using scikit-learn. Logistic regression provides a linear classification baseline, while random forest captures nonlinear relationships and interactions between network features. Predictors were standardized for logistic regression using training-set statistics, and each random forest contained 200 decision trees. Both initial classifiers used balanced class weights to account for class imbalance.
+
+We performed hyperparameter tuning by maximizing validation ROC-AUC. For logistic regression, we considered inverse regularization strengths $C \in \{0.01, 0.1, 1, 10\}$. For random forest, we considered maximum tree depths of 3, 6, 12, and unrestricted depth, and minimum leaf sizes of 1, 5, and 25. For both classifiers, we evaluated configurations with and without balanced class weights.
+
+Final model performance was evaluated on the test set using ROC-AUC and average precision (AP). Given that only 3.51\% of molecules are HIV-active, average precision complements ROC-AUC by emphasizing the retrieval of active molecules. To quantify uncertainty in observed performance differences, we constructed 95\% confidence intervals using 1,000 paired, stratified bootstrap resamples of the test predictions.
+
+Finally, we examined feature importance by measuring the decrease in validation ROC-AUC following random permutations of individual predictors and entire feature groups. Individual permutation importance was evaluated using the combined basic and graphlet representation, while grouped permutation importance was evaluated using the full feature representation. Each permutation experiment was repeated ten times.
