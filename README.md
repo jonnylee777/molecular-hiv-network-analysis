@@ -29,11 +29,16 @@ External code and documentation used include:OGB dataset loading, Orbit-count im
 ### Divison of Work (coding)
 Indicate here who contributed to which components of the codebase. 
 
-Max: Dataset preparation, basic network feature extraction, exploratory data analysis, and molecular network visualization.
+Max Watchmaker: Dataset preparation, basic network feature extraction,
+exploratory analysis, and molecular network visualization.
 
-Ben: Graphlet and orbit counting, frequent subgraph mining using gSpan, feature dataset construction, and subgraph enrichment analysis.
+Ben Broker: Graphlet and orbit counting, frequent subgraph mining
+using gSpan, subgraph enrichment analysis, and graphlet
+feature dataset construction.
 
-Jon: Feature integration, logistic regression and random forest classification, model performance evaluation, and molecular clustering.
+Jon Lee: Feature integration, classification model implementation,
+hyperparameter tuning, predictive performance evaluation,
+and feature importance analysis.
 
 
 
