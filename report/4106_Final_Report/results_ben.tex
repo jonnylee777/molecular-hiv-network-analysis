@@ -1,1 +1,43 @@
 \subsection{Graphlet Analysis}
+
+2,026 frequent subgraphs ($\geq 1{,}000$ observations) were 
+identified with gSpan.
+
+\begin{table}[htbp]
+    \centering
+    \begin{tabular}{lrr}
+        \hline
+        \textbf{Statistic} & \textbf{Support} & \textbf{Vertex Count} \\
+        \hline
+        Count & 2,026 & 2,026 \\
+        Mean & 2,917.33 & 6.04 \\
+        Std & 3,379.79 & 1.09 \\
+        Min & 1,000 & 3 \\
+        25\% & 1,282.25 & 5 \\
+        50\% (Median) & 1,824 & 6 \\
+        75\% & 2,946.50 & 7 \\
+        Max & 34,042 & 7 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Motif support is strongly right-skewed; a few small 
+substructures recur across tens of thousands of compounds. 
+This is likely anticipated for molecular structures. Across 
+both all subgraphs and the top 100 most frequent substructures, 
+molecule prevalence in HIV-active versus HIV-inactive graphs 
+clusters tightly along the diagonal, indicating that common 
+structural motifs largely reflect a shared molecular structure, 
+rather than allowing for a clear distinguishing factor.
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.85\linewidth]{SP4106FINAL.png}
+    \caption{Normalized z-score significance profile across 
+    the top 100 most frequent subgraphs.}
+    \label{fig:gspan_zscores}
+\end{figure}
+
+Normalized z-scores, on HIV-inactive against HIV-active graphs, 
+fluctuate between $-0.20$ and $+0.15$ around zero, showing that 
+the subgraphs depict limited class separation.

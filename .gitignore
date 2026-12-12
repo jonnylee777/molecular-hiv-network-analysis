@@ -236,3 +236,16 @@ data/ogbg_molhiv/
 /src/molhiv_gspan.csv
 /src/molhiv_gs.data
 /src/gspan_results.txt
+
+# Large datasets
+/data/ogbg_molhiv/processed/data_processed
+/src/molhiv_gspan.csv
+
+# Duplicate project folder
+/final-project-fpmaxjonben/
+
+# Local and temporary files
+.DS_Store
+.ipynb_checkpoints/
+__pycache__/
+*.pyc
