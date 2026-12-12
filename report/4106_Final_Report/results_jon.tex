@@ -52,22 +52,19 @@ While logistic regression performed competitively across several lower-dimension
 
 \begin{figure}[htbp]
     \centering
-    \includegraphics[width=0.73\linewidth]{jon_group_importance.png}
-    \caption{Grouped permutation importance for the full-feature 
-    classifiers. Bars represent the mean decrease in validation 
-    ROC-AUC after jointly permuting each feature group across 
-    molecules. Error bars represent one standard deviation over 
-    ten permutations. Both classifiers rely most heavily on 
-    gSpan features.}
-    \label{fig:jon-importance}
+    \includegraphics[width=0.9\linewidth]{jon_test_ap.png}
+    \caption{Test average precision across seven feature
+    representations for logistic regression and random forest.
+    The dashed line represents the positive-class prevalence
+    of 0.0316. Combining all three network representations
+    produces the highest average precision for both classifiers,
+    with random forest achieving the strongest performance.}
+    \label{fig:jon-performance}
 \end{figure}
 
 \noindent\textbf{Feature Importance.}
 Within the combined basic and graphlet representation, individual permutation importance identified the four-node star and average shortest path as the most important predictors for logistic regression, while degree standard deviation and the fraction of degree-one nodes were most important for random forest. These features characterize molecular branching, degree heterogeneity, and connectivity.
 
-As shown in Figure~\ref{fig:jon-importance}, both full-feature classifiers relied most heavily on gSpan features. Permuting the gSpan feature group decreased validation ROC-AUC by 0.1011 for logistic regression and 0.1884 for random forest. This suggests that chemically labeled subgraphs capture useful information beyond basic network statistics and unlabeled graphlets.
+Both full-feature classifiers relied most heavily on gSpan features. Permuting the gSpan feature group decreased validation ROC-AUC by 0.1011 for logistic regression and 0.1884 for random forest. This suggests that chemically labeled subgraphs capture useful information beyond basic network statistics and unlabeled graphlets.
 
-\noindent\textbf{Limitations.}
-The substantial class imbalance and relatively small number of active molecules introduce uncertainty into performance estimates. The bootstrap confidence intervals are conditional on the fitted models, do not account for dependencies among molecules sharing similar scaffolds, and are not adjusted for multiple comparisons. Furthermore, gSpan incorporates atom and bond information and considers larger subgraphs, meaning its predictive contribution cannot be attributed exclusively to network topology. Permutation importance should also be interpreted as a measure of model reliance rather than independent or causal feature importance.
 
-Overall, our findings highlight the value of representing molecular networks at multiple structural scales. Combining global network statistics, local graphlet patterns, and frequent chemically labeled subgraphs produced the strongest classifier in our experiments, with particularly substantial improvements in average precision.
