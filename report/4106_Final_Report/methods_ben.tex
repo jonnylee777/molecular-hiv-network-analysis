@@ -1,1 +1,21 @@
 \subsection{Graphlet Analysis}
+
+We used NetworkX, ORCA (Orbit Counting Algorithm), and gSpan 
+(Graph-Based Substructure Pattern Mining) to extract various 
+subgraphs. NetworkX provides the basis for our 3- and 4-node 
+graphlets. 3-node graphlets were extracted by counting triangles 
+and the number of nodes at the center of a 3-node path. ORCA 
+provided an efficient algorithm for counting node appearances 
+in 4-node graphlet structures. There were few instances of highly 
+clustered groups of 4, inspiring a thorough representation of 
+higher degree subgraphs.
+
+gSpan (Yan \& Han) is a depth-first search algorithm that 
+identifies repeating subgraphs across a collection of graphs. 
+We mined undirected subgraphs of 3--7 vertices that appeared 
+across at least 1,000 molecules in the dataset. Subgraphs mined 
+with gSpan include atom and bond characteristics. To harness 
+the results for classification, we built a subgraph presence 
+matrix (\texttt{dfGS}) aligned with HIV-activity labels 
+($\text{label} = 1$ vs.\ $0$) to compare active vs.\ inactive 
+proportions and examine overrepresented subgraphs.
