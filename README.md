@@ -1,4 +1,4 @@
-# Predicting Molecular Bioactivity with Network Features
+# Predicting HIV Molecular Bioactivity with Network Features
 
 Can the structure of a molecular graph help predict HIV inhibitory activity? This project combines global network statistics, local graphlets, and frequent chemical substructures to compare interpretable machine learning models on **41,127 molecules** from OGB's `ogbg-molhiv` benchmark.
 
@@ -21,7 +21,7 @@ The best model in our recorded experiment—a random forest combining all three 
 
 ## Approach
 
-Molecules are undirected graphs: atoms are nodes and bonds are edges. We compare seven feature sets, from molecular size alone to the full combined representation.
+Molecules are undirected graphs: atoms are nodes and bonds are edges. We extract various network features using gSpan, graphlet and basic network data approaches, and compare seven feature sets, from molecular size alone to the full combined representation.
 
 | Representation | Features | What it captures |
 | --- | ---: | --- |
