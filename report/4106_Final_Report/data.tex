@@ -1,6 +1,6 @@
-We used the ogbg-molhiv dataset from the Open Graph Benchmark [2], which contains 41,127 molecular graphs. Each node represents an atom and contains nine encoded atomic features, while each edge represents a chemical bond and contains three encoded bond features. Each molecule has a binary label indicating whether it exhibits HIV inhibitory activity (1 = active, 0 = inactive).
+We used the ogbg-molhiv dataset from the Open Graph Benchmark [3], which contains 41,127 molecular graphs. Each node represents an atom and contains nine encoded atomic features, while each edge represents a chemical bond and contains three encoded bond features. Each molecule has a binary label indicating whether it exhibits HIV inhibitory activity (1 = active, 0 = inactive).
 
-The dataset is partitioned into training, validation, and testing sets using a predefined 80/10/10 scaffold split, which prevents molecules with the same core chemical structure from appearing in different sets. As shown in Table~\ref{tab:dataset}, the dataset is highly imbalanced, with only 1,443 (3.51\%) molecules labeled as active.
+The dataset is partitioned into training, validation, and testing sets using a predefined 80/10/10 scaffold split, which separates molecules by core chemical structure. As shown in Table~\ref{tab:dataset}, the dataset is highly imbalanced, with only 1,443 (3.51\%) molecules labeled as active.
 
 \begin{table}[htbp]
     \centering

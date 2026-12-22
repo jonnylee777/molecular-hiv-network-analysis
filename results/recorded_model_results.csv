@@ -1,0 +1,15 @@
+Feature Set,Model,Train AUC,Valid AUC,Valid AP,Test AUC,Test AP
+Nodes only,Logistic Regression,0.6326,0.6677,0.0837,0.718,0.1114
+Nodes only,Random Forest,0.6362,0.6671,0.0907,0.7243,0.1247
+Nodes and edges,Logistic Regression,0.6323,0.6789,0.0876,0.7175,0.1123
+Nodes and edges,Random Forest,0.6412,0.6624,0.0744,0.7282,0.1293
+Basic,Logistic Regression,0.6589,0.6885,0.1102,0.7396,0.1956
+Basic,Random Forest,0.9095,0.733,0.1949,0.7213,0.2067
+Graphlets,Logistic Regression,0.6372,0.6747,0.1121,0.7267,0.1385
+Graphlets,Random Forest,0.8066,0.7129,0.1561,0.7124,0.1513
+gSpan,Logistic Regression,0.9272,0.734,0.1399,0.7315,0.1966
+gSpan,Random Forest,0.9995,0.7756,0.2236,0.7302,0.1515
+Basic & Graphlets,Logistic Regression,0.6529,0.6948,0.1589,0.7312,0.208
+Basic & Graphlets,Random Forest,0.8873,0.7385,0.1841,0.7166,0.2035
+All features,Logistic Regression,0.8898,0.7468,0.2772,0.7345,0.2636
+All features,Random Forest,0.9942,0.8066,0.3167,0.7675,0.3441

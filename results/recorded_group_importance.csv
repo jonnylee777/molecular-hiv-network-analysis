@@ -1,0 +1,7 @@
+Model,Feature Group,Mean AUC Decrease,Standard Deviation
+Logistic Regression,Basic,0.0194,0.0064
+Logistic Regression,Graphlets,0.0348,0.0057
+Logistic Regression,gSpan,0.1011,0.028
+Random Forest,Basic,0.0351,0.0104
+Random Forest,Graphlets,0.0033,0.0044
+Random Forest,gSpan,0.1884,0.0331

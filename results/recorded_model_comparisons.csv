@@ -1,0 +1,15 @@
+Feature Set,Metric,RF - LR Difference,95% CI Lower,95% CI Upper
+Nodes only,AUC,0.0063,0.0008,0.0122
+Nodes only,AP,0.0133,-0.0054,0.0339
+Nodes and edges,AUC,0.0108,0.0001,0.0228
+Nodes and edges,AP,0.017,-0.002,0.038
+Basic,AUC,-0.0183,-0.073,0.0313
+Basic,AP,0.011,-0.0589,0.071
+Graphlets,AUC,-0.0143,-0.0478,0.0251
+Graphlets,AP,0.0128,-0.025,0.0554
+gSpan,AUC,-0.0013,-0.0543,0.0531
+gSpan,AP,-0.0451,-0.1054,0.0114
+Basic & Graphlets,AUC,-0.0146,-0.0729,0.0393
+Basic & Graphlets,AP,-0.0045,-0.0672,0.0523
+All features,AUC,0.0331,-0.0029,0.0689
+All features,AP,0.0805,0.0247,0.1236
