@@ -10,11 +10,7 @@ The best model in our recorded experiment—a random forest combining all three 
 
 *Recorded test results. The dashed line marks the test-set positive prevalence, 0.0316. Average precision measures how well a model ranks the relatively rare active molecules; it is not classification accuracy.*
 
-## Project and contributions
-
-This is Jon Lee's portfolio copy of a group project for the Network Analysis course at Washington University in St. Louis. The original work and commit history are credited to **Max Watchmaker, Ben Broker, and Jon Lee**.
-
-**My contribution — Jon Lee:** integrated the feature datasets with molecule-ID and label checks; implemented logistic regression and random forest experiments; tuned hyperparameters using the validation split; evaluated test performance and paired bootstrap uncertainty; and analyzed individual and grouped permutation importance.
+## Contributions
 
 | Contributor | Main responsibilities |
 | --- | --- |
@@ -22,7 +18,6 @@ This is Jon Lee's portfolio copy of a group project for the Network Analysis cou
 | Ben Broker | Graphlet and orbit counts, frequent subgraph mining with gSpan, enrichment analysis |
 | Jon Lee | Feature integration, classification, tuning, evaluation, uncertainty, feature importance |
 
-The portfolio cleanup adds portable paths, bundled feature inputs, setup instructions, reusable feature functions, and validation checks. Reported scores and saved notebook outputs come from the original experiment; the full model search was not rerun as part of that cleanup.
 
 ## Approach
 
